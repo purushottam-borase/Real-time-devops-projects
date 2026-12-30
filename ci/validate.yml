@@ -1,0 +1,46 @@
+name: Validate and deployment-test projects
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pyyaml
+      - name: Validate YAML/JSON, run Python tests and backup smoke test
+        run: python3 validate.py
+      - name: Helm lint and template
+        run: |
+          helm lint projects/helm-chart-library/charts/webapp
+          helm template webapp projects/helm-chart-library/charts/webapp > /dev/null
+          echo "helm chart OK"
+      - uses: hashicorp/setup-terraform@v3
+      - name: Terraform validate every project
+        run: |
+          for d in projects/*/; do
+            if [ -f "$d/main.tf" ]; then
+              echo "== $d"
+              (cd "$d" && terraform init -backend=false -input=false -no-color > /dev/null && terraform validate -no-color)
+            fi
+          done
+      - uses: actions/setup-go@v5
+        with: {go-version: "1.22"}
+      - name: Go operator test
+        working-directory: projects/k8s-operator-basics
+        run: go mod init operator-basics 2>/dev/null || true; go test ./...
+  kind-deployment-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: helm/kind-action@v1
+      - name: Deploy core Kubernetes projects to kind and wait for rollout
+        run: |
+          for p in blue-green-eks hpa-vpa-loadtest pod-security-networkpolicies rbac-least-privilege redis-cache-failover healthcare-microservices ecommerce-microservices-eks ingress-certmanager-tls; do
+            echo "== $p"
+            kubectl create namespace "$p" --dry-run=client -o yaml | kubectl apply -f -
+            kubectl apply -n "$p" -f "projects/$p/manifests.yaml"
+            kubectl rollout status deployment/app -n "$p" --timeout=120s
+            kubectl delete namespace "$p" --wait=false
+          done
+          echo "All kind deployment tests passed"
