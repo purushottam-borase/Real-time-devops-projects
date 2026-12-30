@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Namespace
+metadata: {name: crashloop-lab}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: 01-bad-command, namespace: crashloop-lab}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: 01-bad-command}}
+  template:
+    metadata: {labels: {app: 01-bad-command}}
+    spec:
+      containers:
+      - name: app
+        image: python:3.12-alpine
+        command: ["/bin/false"]
+        resources: {limits: {memory: 128Mi, cpu: 100m}, requests: {memory: 16Mi, cpu: 50m}}

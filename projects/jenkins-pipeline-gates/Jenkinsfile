@@ -1,0 +1,11 @@
+pipeline {
+  agent any
+  stages {
+    stage('Build') { steps { sh 'make build' } }
+    stage('Test') { steps { sh 'make test' } }
+    stage('Scan') { steps { sh 'trivy image --exit-code 1 --severity CRITICAL app:latest' } }
+    stage('Approve') { steps { input message: 'Deploy to prod?' } }
+    stage('Deploy') { steps { sh 'kubectl apply -f manifests.yaml && kubectl rollout status deploy/app' } }
+  }
+  post { failure { echo 'Pipeline failed — check stage logs, no deploy happened' } }
+}

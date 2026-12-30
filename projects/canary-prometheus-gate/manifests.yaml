@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: app, labels: {app: app, project: canary-prometheus-gate}}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: app}}
+  template:
+    metadata: {labels: {app: app}}
+    spec:
+      containers:
+      - name: app
+        image: nginx:1.27-alpine
+        ports: [{containerPort: 80}]
+        resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {cpu: 250m, memory: 128Mi}}
+        readinessProbe: {httpGet: {path: /, port: 80}, initialDelaySeconds: 3}
+        livenessProbe: {httpGet: {path: /, port: 80}, initialDelaySeconds: 10}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: app}
+spec:
+  selector: {app: app}
+  ports: [{port: 80, targetPort: 80}]
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata: {name: canary-prometheus-gate-alerts, labels: {release: prometheus}}
+spec:
+  groups:
+  - name: canary-prometheus-gate
+    rules:
+    - alert: HighErrorRate
+      expr: sum(rate(http_requests_total{status=~"5.."}[5m])) / sum(rate(http_requests_total[5m])) > 0.05
+      for: 5m
+      labels: {severity: page}
+      annotations: {summary: "Error rate above 5% for 5 minutes"}

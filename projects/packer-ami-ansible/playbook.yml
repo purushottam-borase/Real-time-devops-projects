@@ -1,0 +1,7 @@
+- hosts: all
+  become: true
+  tasks:
+  - name: Update packages
+    apt: {update_cache: true, upgrade: safe}
+  - name: Install fail2ban
+    apt: {name: fail2ban, state: present}

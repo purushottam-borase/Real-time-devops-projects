@@ -1,0 +1,11 @@
+- hosts: all
+  become: true
+  tasks:
+  - name: Disable SSH password auth
+    lineinfile: {path: /etc/ssh/sshd_config, regexp: '^PasswordAuthentication', line: 'PasswordAuthentication no'}
+    notify: restart ssh
+  - name: Install fail2ban
+    apt: {name: fail2ban, state: present, update_cache: true}
+  handlers:
+  - name: restart ssh
+    service: {name: ssh, state: restarted}

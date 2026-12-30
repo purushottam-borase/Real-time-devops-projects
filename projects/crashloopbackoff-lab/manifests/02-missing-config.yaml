@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Namespace
+metadata: {name: crashloop-lab}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: 02-missing-config, namespace: crashloop-lab}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: 02-missing-config}}
+  template:
+    metadata: {labels: {app: 02-missing-config}}
+    spec:
+      containers:
+      - name: app
+        image: python:3.12-alpine
+        command: ["sh","-c","echo $MISSING_KEY; exit 1"]
+        resources: {limits: {memory: 128Mi, cpu: 100m}, requests: {memory: 16Mi, cpu: 50m}}

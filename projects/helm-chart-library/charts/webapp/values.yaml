@@ -1,0 +1,6 @@
+replicaCount: 2
+image: {repository: nginx, tag: "1.27-alpine", pullPolicy: IfNotPresent}
+service: {type: ClusterIP, port: 80}
+ingress: {enabled: false, host: example.local}
+resources: {limits: {cpu: 500m, memory: 512Mi}, requests: {cpu: 100m, memory: 128Mi}}
+autoscaling: {enabled: true, minReplicas: 2, maxReplicas: 6, targetCPUUtilizationPercentage: 70}

@@ -1,0 +1,18 @@
+groups:
+- name: golden-signals
+  rules:
+  - alert: HighErrorRate
+    expr: sum(rate(http_requests_total{status=~"5.."}[5m])) / sum(rate(http_requests_total[5m])) > 0.05
+    for: 5m
+    labels: {severity: critical}
+    annotations: {summary: "5xx error ratio above 5% for 5m", runbook: "check deploy, logs, rollback"}
+  - alert: HighLatencyP95
+    expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le)) > 1
+    for: 10m
+    labels: {severity: warning}
+    annotations: {summary: "p95 latency above 1s", runbook: "check DB, downstream, saturation"}
+  - alert: PodCrashLooping
+    expr: rate(kube_pod_container_status_restarts_total[15m]) > 0
+    for: 5m
+    labels: {severity: warning}
+    annotations: {summary: "pod restarting", runbook: "kubectl logs --previous, describe pod"}

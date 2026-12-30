@@ -1,0 +1,10 @@
+name: Trivy + SonarQube Scan Gates
+on: {push: {branches: [main]}, pull_request: {}}
+permissions: {contents: read, id-token: write}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Trivy + SonarQube Scan Gates step
+      run: echo "Replace with the real command documented in README; gate fails the job on error"

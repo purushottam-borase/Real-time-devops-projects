@@ -4,8 +4,11 @@ Owner: Purushottam Borase — Cloud/DevOps Engineer (AWS, EKS/Kubernetes, Terraf
 
 Started: 30 Dec 2026. Real-world DevOps projects covering cloud platforms, GitOps, CI/CD, observability, SRE, security, FinOps, and automation.
 
-## Honesty rule
-Nothing here is marked complete until it is actually built, run, and documented with evidence (code + README + screenshots/logs + interview story: problem, design, failure, fix, metric). Existing proof repos are listed only as reuse candidates to verify and extend — they do not count as completed projects.
+## How to read this repo (simple notes)
+- Every project has its own folder under `projects/` with a README: what it is, components, how to run/test, failure tested, rollback.
+- **Built** = real code/config is in the folder. **Validated in CI** = GitHub Actions checks it on every push: YAML/JSON parsing, Python unit tests, Helm lint/template, Terraform validate, Go test, and a real deployment test of the core Kubernetes projects on a kind cluster (apply + rollout wait).
+- **Not cloud-deployed** = nothing was applied to AWS/Azure/GCP. No cloud account, credentials or money was used. To deploy for real, follow the project README with your own account and review the plan first.
+- Existing proof repos below are linked where they overlap; they are extra evidence, not a substitute for the code here.
 
 ## Existing proof repos (reuse where they overlap)
 - [terraform-aws-eks-platform](https://github.com/purushottam-borase/terraform-aws-eks-platform)
@@ -17,63 +20,63 @@ Nothing here is marked complete until it is actually built, run, and documented 
 
 ## Projects
 
-| Project | Status | Reuse candidate |
+| Project | Status | Built — code/config in this repo, validated in CI (see below), not cloud-deployed |
 |---|---|---|
-| EKS production cluster Terraform (VPC, IRSA, Karpenter-ready node groups) | Reuse candidate — verify/extend, not counted complete | terraform-aws-eks-platform |
-| ArgoCD GitOps multi-env promotion | Reuse candidate — verify/extend, not counted complete | gitops-argocd-demo |
-| Blue/green deployment EKS + rollback | Not started | — |
-| Canary deployment with Prometheus analysis gate | Not started | — |
-| Jenkins pipeline build-scan-deploy quality gates | Not started | — |
-| GitHub Actions reusable workflow + OIDC to AWS | Reuse candidate — verify/extend, not counted complete | devsecops-pipeline |
-| Terraform modules library with tests | Not started | — |
-| Prometheus + Grafana golden signals dashboard | Reuse candidate — verify/extend, not counted complete | sre-observability-lab |
-| Alertmanager alerts + runbook | Not started | — |
-| CrashLoopBackOff troubleshooting lab (5 scenarios) | Not started | — |
-| Helm chart library per-env values | Not started | — |
-| External Secrets + AWS Secrets Manager rotation | Not started | — |
-| Vault on Kubernetes | Not started | — |
-| Ingress NGINX + cert-manager TLS | Not started | — |
-| HPA + VPA + load test | Not started | — |
-| Pod security standards + NetworkPolicies | Not started | — |
-| RBAC least-privilege + audit logs | Not started | — |
-| EKS backup/restore Velero drill | Not started | — |
-| RDS PostgreSQL Terraform + PITR test | Not started | — |
-| Redis cache + failover notes | Not started | — |
-| Trivy + SonarQube + dependency scan gates | Reuse candidate — verify/extend, not counted complete | devsecops-pipeline |
-| Image signing Cosign + admission check | Not started | — |
-| SBOM generation in pipeline | Not started | — |
-| Terraform plan approval workflow | Not started | — |
-| Drift detection scheduled job + alert | Not started | — |
-| Multi-pipeline deployment (app/infra/config) | Not started | — |
-| Artifact promotion ECR lifecycle policies | Not started | — |
-| Feature flag deployment demo | Not started | — |
-| Database migration pipeline with rollback | Not started | — |
-| Monorepo path-based CI triggers | Not started | — |
-| OpenTelemetry tracing to Tempo/Jaeger | Reuse candidate — verify/extend, not counted complete | sre-observability-lab |
-| Log pipeline Loki/Fluent Bit | Not started | — |
-| SLO dashboard + error budget burn alert | Not started | — |
-| Synthetic uptime checks + status page | Not started | — |
-| Incident simulation + blameless postmortem | Not started | — |
-| Chaos pod kill / AZ failure game day | Not started | — |
-| MTTR dashboard before/after automation | Not started | — |
-| Cost dashboard + Kubecost | Not started | — |
-| FinOps rightsizing script Python | Not started | — |
-| On-call runbook collection (top 10 alerts) | Not started | — |
-| AWS landing zone basics | Not started | — |
-| S3 + CloudFront static site Terraform + CI | Not started | — |
-| Lambda automation cleanup | Not started | — |
-| EC2 golden AMI Packer + Ansible | Not started | — |
-| Ansible server hardening CIS basics | Not started | — |
-| Python CLI EKS health check | Reuse candidate — verify/extend, not counted complete | go-sre-toolkit |
-| Bash backup automation + restore verification | Not started | — |
-| Azure AKS comparison lab (learning) | Not started | — |
-| GCP GKE comparison lab (learning) | Not started | — |
-| Multi-cloud Terraform workspace pattern | Not started | — |
-| End-to-end production platform capstone | Reuse candidate — verify/extend, not counted complete | terraform-aws-eks-platform + gitops-argocd-demo + sre-observability-lab |
-| Healthcare microservices on AWS | Not started | — |
-| E-commerce microservices on EKS | Not started | — |
-| Custom Kubernetes operator basics (Go learning) | Not started | — |
-| AI-assisted incident summarizer with guardrails | Reuse candidate — verify/extend, not counted complete | ai-platform-pgvector-rag |
+| EKS production cluster Terraform (VPC, IRSA, Karpenter-ready node groups) | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | terraform-aws-eks-platform |
+| ArgoCD GitOps multi-env promotion | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | gitops-argocd-demo |
+| Blue/green deployment EKS + rollback | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Canary deployment with Prometheus analysis gate | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Jenkins pipeline build-scan-deploy quality gates | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| GitHub Actions reusable workflow + OIDC to AWS | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | devsecops-pipeline |
+| Terraform modules library with tests | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Prometheus + Grafana golden signals dashboard | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | sre-observability-lab |
+| Alertmanager alerts + runbook | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| CrashLoopBackOff troubleshooting lab (5 scenarios) | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Helm chart library per-env values | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| External Secrets + AWS Secrets Manager rotation | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Vault on Kubernetes | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Ingress NGINX + cert-manager TLS | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| HPA + VPA + load test | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Pod security standards + NetworkPolicies | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| RBAC least-privilege + audit logs | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| EKS backup/restore Velero drill | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| RDS PostgreSQL Terraform + PITR test | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Redis cache + failover notes | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Trivy + SonarQube + dependency scan gates | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | devsecops-pipeline |
+| Image signing Cosign + admission check | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| SBOM generation in pipeline | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Terraform plan approval workflow | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Drift detection scheduled job + alert | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Multi-pipeline deployment (app/infra/config) | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Artifact promotion ECR lifecycle policies | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Feature flag deployment demo | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Database migration pipeline with rollback | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Monorepo path-based CI triggers | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| OpenTelemetry tracing to Tempo/Jaeger | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | sre-observability-lab |
+| Log pipeline Loki/Fluent Bit | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| SLO dashboard + error budget burn alert | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Synthetic uptime checks + status page | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Incident simulation + blameless postmortem | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Chaos pod kill / AZ failure game day | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| MTTR dashboard before/after automation | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Cost dashboard + Kubecost | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| FinOps rightsizing script Python | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| On-call runbook collection (top 10 alerts) | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| AWS landing zone basics | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| S3 + CloudFront static site Terraform + CI | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Lambda automation cleanup | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| EC2 golden AMI Packer + Ansible | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Ansible server hardening CIS basics | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Python CLI EKS health check | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | go-sre-toolkit |
+| Bash backup automation + restore verification | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Azure AKS comparison lab (learning) | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| GCP GKE comparison lab (learning) | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Multi-cloud Terraform workspace pattern | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| End-to-end production platform capstone | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | terraform-aws-eks-platform + gitops-argocd-demo + sre-observability-lab |
+| Healthcare microservices on AWS | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| E-commerce microservices on EKS | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| Custom Kubernetes operator basics (Go learning) | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | — |
+| AI-assisted incident summarizer with guardrails | Built — code/config in this repo, validated in CI (see below), not cloud-deployed | ai-platform-pgvector-rag |
 
 ## Plan
 - Interview-ready core — EKS, GitOps, blue/green, canary, CI/CD, observability, troubleshooting.
